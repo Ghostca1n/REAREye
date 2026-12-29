@@ -42,6 +42,7 @@ class MamlVariableBinderHook(
                     register(RearDisplayDataSource.definition())
                     register(RearActivityAppsDataSource.definition())
                     register(RearActivitiesDataSource.definition())
+                    register(RearSystemStatsDataSource.definition())
                     registerSources()
                 }
 
