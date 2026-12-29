@@ -62,6 +62,7 @@ import hk.uwu.reareye.ui.config.rememberRemotePrefsStatusRevision
 import hk.uwu.reareye.ui.screen.AboutScreen
 import hk.uwu.reareye.ui.screen.ConfigScreen
 import hk.uwu.reareye.ui.screen.ClockfacesScreen
+import hk.uwu.reareye.ui.screen.RearDeckSettingsScreen
 import hk.uwu.reareye.ui.screen.HomeScreen
 import hk.uwu.reareye.ui.screen.LocalMarySidebarPageGestureHost
 import hk.uwu.reareye.ui.screen.MarySidebarPageGestureHost
@@ -88,7 +89,7 @@ import hk.uwu.mixui.theme.MixTheme
  * configuration header rather than the bottom bar, so it keeps a slot here for its transition
  * while [AppNavigationBar] renders only the four bottom-bar destinations.
  */
-private val MainScreenOrder = listOf("home", "clockfaces", "store", "mary", "config", "about")
+private val MainScreenOrder = listOf("home", "clockfaces", "reardeck", "store", "mary", "config", "about")
 
 private data class RemoteUiSettings(
     val mochiThemeStyleValue: Int,
@@ -277,7 +278,7 @@ class MainActivity : ComponentActivity() {
             BackHandler(enabled = currentScreen == "store") {
                 currentScreen = "config"
             }
-            BackHandler(enabled = currentScreen == "clockfaces") {
+            BackHandler(enabled = currentScreen == "clockfaces" || currentScreen == "reardeck") {
                 currentScreen = "home"
             }
             var navBarVisible by remember { mutableStateOf(false) }
@@ -419,6 +420,7 @@ class MainActivity : ComponentActivity() {
                                         }
 
                                         "clockfaces" -> ClockfacesScreen(onBack = { currentScreen = "home" })
+                                "reardeck" -> RearDeckSettingsScreen(onBack = { currentScreen = "home" })
 
                                         "store" -> RearStoreScreen(
                                             bottomInnerPadding = stableBottomInset,
