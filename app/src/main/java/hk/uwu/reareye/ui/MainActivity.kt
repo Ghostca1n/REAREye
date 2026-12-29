@@ -23,6 +23,9 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,6 +61,7 @@ import hk.uwu.reareye.ui.config.PrefsManager.Companion.getPrefsManager
 import hk.uwu.reareye.ui.config.rememberRemotePrefsStatusRevision
 import hk.uwu.reareye.ui.screen.AboutScreen
 import hk.uwu.reareye.ui.screen.ConfigScreen
+import hk.uwu.reareye.ui.screen.ClockfacesScreen
 import hk.uwu.reareye.ui.screen.HomeScreen
 import hk.uwu.reareye.ui.screen.LocalMarySidebarPageGestureHost
 import hk.uwu.reareye.ui.screen.MarySidebarPageGestureHost
@@ -84,7 +88,7 @@ import hk.uwu.mixui.theme.MixTheme
  * configuration header rather than the bottom bar, so it keeps a slot here for its transition
  * while [AppNavigationBar] renders only the four bottom-bar destinations.
  */
-private val MainScreenOrder = listOf("home", "store", "mary", "config", "about")
+private val MainScreenOrder = listOf("home", "clockfaces", "store", "mary", "config", "about")
 
 private data class RemoteUiSettings(
     val mochiThemeStyleValue: Int,
@@ -273,6 +277,9 @@ class MainActivity : ComponentActivity() {
             BackHandler(enabled = currentScreen == "store") {
                 currentScreen = "config"
             }
+            BackHandler(enabled = currentScreen == "clockfaces") {
+                currentScreen = "home"
+            }
             var navBarVisible by remember { mutableStateOf(false) }
             var configInAppListMode by remember { mutableStateOf(false) }
             var pendingConfigQuickManagerTarget by remember {
@@ -411,6 +418,8 @@ class MainActivity : ComponentActivity() {
                                             )
                                         }
 
+                                        "clockfaces" -> ClockfacesScreen(onBack = { currentScreen = "home" })
+
                                         "store" -> RearStoreScreen(
                                             bottomInnerPadding = stableBottomInset,
                                             initialWidgetId = pendingRearStoreWidgetId,
@@ -487,6 +496,15 @@ class MainActivity : ComponentActivity() {
                                             bottomInnerPadding = stableBottomInset,
                                         )
                                     }
+                                }
+                            }
+
+                            if (currentScreen == "home" && !featureGuideVisible) {
+                                TextButton(
+                                    onClick = { currentScreen = "clockfaces" },
+                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 16.dp),
+                                ) {
+                                    Text("CLOCK STUDIO", color = Color(0xFFB8D9FF))
                                 }
                             }
 
