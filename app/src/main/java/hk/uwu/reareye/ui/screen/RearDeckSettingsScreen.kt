@@ -101,7 +101,7 @@ fun RearDeckSettingsScreen(onBack: () -> Unit) {
             }
         }
         Text(
-            "Die Schalter speichern deine gewünschte Seiten-Konfiguration lokal. Die Live-Anbindung der Musikdaten, Benachrichtigungen und Systemwerte sowie das Rendering der Seiten auf dem Rückdisplay müssen noch mit dem jeweiligen REAREye-MAML-/SystemUI-Backend verbunden und auf dem Gerät getestet werden.",
+            "Der REAREye-MAML-Launcher nutzt bereits den nativen App-/Activity-Katalog und ActivityHost. Akku- und RAM-Prozentwerte sind jetzt als Live-Datenquelle verfügbar und werden im Rear-Deck-Theme angezeigt. Musik, Benachrichtigungsseite, Ring-Visualisierung, horizontale Seitennavigation und die Verbindung dieser Schalter mit der Rückdisplay-Konfiguration sind noch in Arbeit.",
             color = Color.White.copy(alpha = .52f), fontSize = 11.sp, lineHeight = 16.sp,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
         )
