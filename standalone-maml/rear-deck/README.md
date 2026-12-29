@@ -15,9 +15,11 @@ ActivityHost launch path. It does not add Shizuku or a second app-launch mechani
 
 ## Load
 
-Package the `manifest.xml` as the root entry of a MAML ZIP and load it as a
-rear-display card in the REAREye/SubScreenCenter environment. The host must have
-the current REAREye MAML binder and ActivityHost hooks enabled.
+From the repository root, run `python3 standalone-maml/rear-deck/validate_theme.py --package`.
+This validates the theme structure and creates `standalone-maml/rear-deck/rear-deck.zip`
+with `manifest.xml` at the ZIP root. Load that ZIP as a rear-display card in the
+REAREye/SubScreenCenter environment. The host must have the current REAREye MAML
+binder and ActivityHost hooks enabled.
 
 ## Not implemented yet
 
