@@ -2,7 +2,7 @@ name: Build and Release
 
 on:
   push:
-    branches: [ "master", "main", "dev", "feat/ui-base-refactor" ]
+    branches: [ "master", "main", "dev", "feat/ui-base-refactor", "liquid-glass-clockfaces" ]
   workflow_dispatch:
 
 permissions:
